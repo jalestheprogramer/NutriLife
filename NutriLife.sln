@@ -1,0 +1,28 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NutriLife.Domain", "NutriLife.Domain\NutriLife.Domain.csproj", "{4111EEDF-7F70-413D-8368-7D2F0FA28CAF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NutriLife.Data", "NutriLife.Data\NutriLife.Data.csproj", "{D79A4637-3BE2-4F15-BE2D-62007D46D92F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NutriLife.Web", "NutriLife.Web\NutriLife.Web.csproj", "{120C02B2-CB19-403A-96ED-221B91385A64}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4111EEDF-7F70-413D-8368-7D2F0FA28CAF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4111EEDF-7F70-413D-8368-7D2F0FA28CAF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4111EEDF-7F70-413D-8368-7D2F0FA28CAF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4111EEDF-7F70-413D-8368-7D2F0FA28CAF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D79A4637-3BE2-4F15-BE2D-62007D46D92F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D79A4637-3BE2-4F15-BE2D-62007D46D92F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D79A4637-3BE2-4F15-BE2D-62007D46D92F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D79A4637-3BE2-4F15-BE2D-62007D46D92F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{120C02B2-CB19-403A-96ED-221B91385A64}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{120C02B2-CB19-403A-96ED-221B91385A64}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{120C02B2-CB19-403A-96ED-221B91385A64}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{120C02B2-CB19-403A-96ED-221B91385A64}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
