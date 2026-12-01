@@ -1,7 +1,9 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using NutriLife.Data.Identity;
 using Microsoft.EntityFrameworkCore;
 using NutriLife.Domain.Entities;
 namespace NutriLife.Data.Context;
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext<ApplicationUser>(options)
 {
     public DbSet<Pessoa> Pessoas => Set<Pessoa>();
     public DbSet<Paciente> Pacientes => Set<Paciente>();
@@ -23,12 +25,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
+        b.Entity<ApplicationUser>().HasOne(x => x.Pessoa).WithOne()
+            .HasForeignKey<ApplicationUser>(x => x.PessoaId).OnDelete(DeleteBehavior.Restrict);
         b.Entity<Pessoa>().HasIndex(x => x.Email).IsUnique();
         b.Entity<Consulta>().HasOne(x => x.Avaliacao).WithOne(x => x.Consulta).HasForeignKey<AvaliacaoNutricional>(x => x.ConsultaId);
         b.Entity<AlimentoNutriente>().HasKey(x => new { x.AlimentoId, x.NutrienteId });
         b.Entity<PacienteRestricao>().HasKey(x => new { x.PacienteId, x.RestricaoAlimentarId });
         b.Entity<Alimento>().HasIndex(x => x.CodigoBarras).IsUnique().HasFilter("[CodigoBarras] IS NOT NULL");
-        foreach (var entity in b.Model.GetEntityTypes())
+        foreach (var entity in b.Model.GetEntityTypes().Where(e => e.ClrType.Namespace == typeof(Pessoa).Namespace))
         {
             foreach (var fk in entity.GetForeignKeys()) fk.DeleteBehavior = DeleteBehavior.Restrict;
             foreach (var p in entity.GetProperties().Where(p => p.ClrType == typeof(decimal))) { p.SetPrecision(12); p.SetScale(4); }
