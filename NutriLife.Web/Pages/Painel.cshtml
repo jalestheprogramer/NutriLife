@@ -1,0 +1,19 @@
+@page
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NutriLife | Painel nutricional</title>
+<link rel="stylesheet" href="/css/painel.css"/>
+<script defer src="/js/painel.js"></script>
+</head>
+<body>
+<header class="top"><a href="/Painel" class="brand"><span class="logo">N</span> NutriLife<span class="dot">.</span></a><span class="tag">PROJETO ACADÊMICO</span><div id="account" hidden><span id="who"></span><button id="logout" class="secondary" type="button">Sair</button></div></header>
+<div class="shell">
+<aside id="sidebar" hidden><p class="eyebrow">ESPAÇO DE TRABALHO</p><nav id="nav" aria-label="Módulos"></nav><p class="muted small">Dados fictícios. Não utilizar para decisões clínicas.</p></aside>
+<main id="main" tabindex="-1">
+<section id="login" class="login"><div><p class="eyebrow">PLANEJAMENTO NUTRICIONAL</p><h1>Organize o cuidado, refeição por refeição.</h1><p class="lead">Alimentos, planos alimentares e acompanhamento em um ambiente integrado.</p><div class="feature-strip"><span>Catálogo nutricional</span><span>Planos personalizados</span><span>Evolução corporal</span></div></div><form id="login-form" class="panel"><h2>Entrar no NutriLife</h2><p class="muted">Utilize uma conta de demonstração.</p><label>E-mail<input type="email" name="email" autocomplete="username" required maxlength="254" placeholder="nutri&#64;nutrilife.test"/></label><label>Senha<input type="password" name="senha" autocomplete="current-password" required maxlength="256"/></label><button type="submit">Entrar</button><button type="button" class="secondary" id="guest">Consultar catálogo público</button></form></section>
+<div id="notice" role="status" aria-live="polite" hidden></div><section id="screen" hidden></section>
+</main></div>
+<footer>NutriLife · UNITINS · Dados fictícios para demonstração acadêmica.</footer>
+</body></html>
