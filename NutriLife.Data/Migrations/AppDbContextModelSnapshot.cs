@@ -245,6 +245,9 @@ namespace NutriLife.Data.Migrations
                         .HasPrecision(12, 4)
                         .HasColumnType("decimal(12,4)");
 
+                    b.Property<DateTimeOffset?>("ImportadoEmUtc")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(150)
