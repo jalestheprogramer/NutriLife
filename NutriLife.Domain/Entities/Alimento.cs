@@ -8,6 +8,7 @@ public class Alimento
     public int? CategoriaAlimentoId { get; set; }
     public CategoriaAlimento? CategoriaAlimento { get; set; }
     [MaxLength(32)] public string? CodigoBarras { get; set; }
+    public DateTimeOffset? ImportadoEmUtc { get; set; }
     public ICollection<AlimentoNutriente> Nutrientes { get; set; } = new List<AlimentoNutriente>();
     public decimal CalcularEnergia(decimal gramas)
     {
