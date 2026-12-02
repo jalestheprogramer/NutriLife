@@ -4,10 +4,17 @@ using Microsoft.OpenApi.Models;
 using NutriLife.Data.Context;
 using NutriLife.Data.Identity;
 using NutriLife.Web.Security;
+using NutriLife.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddControllers();
+builder.Services.AddHttpClient<OpenFoodFactsService>(client =>
+{
+    client.BaseAddress = new Uri("https://world.openfoodfacts.org/");
+    client.Timeout = TimeSpan.FromSeconds(12);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("NutriLife/0.5 (https://github.com/jalestheprogramer/NutriLife)");
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
