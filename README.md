@@ -76,13 +76,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Importar-Alimentos
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Importar-Alimentos.ps1 -ConfirmarImportacao
 ```
 
-A primeira execução apenas lista os códigos. A segunda autentica e chama a API NutriLife para cada código, sem inserir diretamente no SQL. A origem e a data são mantidas; duplicados, dados incompletos e unidades incompatíveis são tratados. Os códigos fornecidos são exemplos candidatos, não um catálogo previamente verificado; confirme os rótulos. O relatório CSV é gravado na pasta temporária. A Open Food Facts fornece dados comunitários sob ODbL; consulte [termos e licenças](https://world.openfoodfacts.org/terms-of-use) antes de redistribuir dados. Não utilize dados pessoais reais.
+A primeira execução apenas lista os códigos. A segunda autentica e chama a API NutriLife para cada código, sem inserir diretamente no SQL. A origem e a data são mantidas; duplicados, dados incompletos e unidades incompatíveis são tratados. A tabela inclui 16 códigos candidatos (4 originais e 12 adicionais, com fontes de identificação). O código de barras não comprova disponibilidade ou qualidade nutricional na Open Food Facts; confirme os rótulos. Valores por 100 g de produtos secos não correspondem necessariamente aos alimentos cozidos. O relatório CSV é gravado na pasta temporária. A Open Food Facts fornece dados comunitários sob ODbL; consulte [termos e licenças](https://world.openfoodfacts.org/terms-of-use) antes de redistribuir dados. Não utilize dados pessoais reais.
+
+Para o ensaio com proteína total numérica, use dois alimentos com proteína conhecida (por exemplo, dois importados validados), ou um importado e um cadastro manual com dados de rótulo conferidos. Arroz e frango do seed não têm proteína cadastrada.
 
 ## Evidências e documentos de entrega
 
 - [Escopo](docs/entrega/01-escopo.md), [diagramas e banco](docs/entrega/02-diagramas.md), [casos de uso](docs/entrega/07-casos-de-uso.svg).
 - [Roteiro da apresentação](docs/entrega/03-roteiro-apresentacao.md) e [validação final](docs/entrega/04-validacao-final.md).
-- `dotnet test`: 41 testes aprovados na auditoria de 03/12/2026 antes desta melhoria. Repetir após alterações.
+- `dotnet test`: 41 testes aprovados em 03/12/2026 também após o pacote 12. Repetir após alterações.
 - `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Verificar-Entrega.ps1` para a auditoria local.
 - CI em `.github/workflows`; confirmar execução na revisão final. A entrega informa separadamente o hash do commit avaliado (`git rev-parse HEAD`), sem tentativa de autorreferência no README.
 

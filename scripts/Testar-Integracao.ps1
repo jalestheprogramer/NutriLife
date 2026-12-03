@@ -40,6 +40,17 @@ try {
     $me = (Request 'GET' '/api/auth/me' $pac $null 200).Body
     $null = Request 'GET' '/api/pacientes' $nutri $null 200
     $null = Request 'GET' '/api/pacientes' $pac $null 403
+    $null = Request 'GET' '/api/pacientes/pesquisa' $null $null 401
+    $null = Request 'GET' '/api/pacientes/pesquisa' $pac $null 403
+    $null = Request 'GET' '/api/pacientes/pesquisa?pagina=0' $nutri $null 400
+    $null = Request 'GET' '/api/pacientes/pesquisa?tamanho=51' $nutri $null 400
+    $porId = (Request 'GET' "/api/pacientes/pesquisa?termo=$($me.id)&pagina=1&tamanho=1" $nutri $null 200).Body
+    Assert ($porId.pagina -eq 1 -and $porId.tamanho -eq 1 -and @($porId.itens | Where-Object { $_.id -eq $me.id }).Count -eq 1) 'Pesquisa por ID e tamanho da pagina'
+    $termo = [Uri]::EscapeDataString([string]$me.nome)
+    $porNome = (Request 'GET' "/api/pacientes/pesquisa?termo=$termo" $admin $null 200).Body
+    Assert (@($porNome.itens | Where-Object { $_.id -eq $me.id }).Count -eq 1) 'Pesquisa por nome do paciente'
+    $vazio = (Request 'GET' "/api/pacientes/pesquisa?termo=$tag" $nutri $null 200).Body
+    Assert (@($vazio.itens).Count -eq 0 -and -not $vazio.temMais) 'Pesquisa sem correspondencia'
     $food = @{ nome=$tag; energiaKcalPor100g=120; proteinaGPor100g=5; categoriaAlimentoId=$null; codigoBarras=$null }
     $null = Request 'POST' '/api/alimentos' $pac $food 403
     $novo = (Request 'POST' '/api/alimentos' $nutri $food 201).Body
@@ -68,6 +79,8 @@ try {
     $criado = (Request 'POST' '/api/planos' $nutri $plano 201).Body
     $esperado = [decimal]$a.energiaKcalPor100g * [decimal]1.5 + [decimal]$b.energiaKcalPor100g * [decimal]0.2
     Assert ([Math]::Abs([decimal]$criado.energiaKcal - [decimal]$esperado) -lt 0.0001) 'Calculo proporcional da energia correto'
+    $vinculados = (Request 'GET' "/api/pacientes/pesquisa?termo=$($me.id)&somenteComPlano=true" $nutri $null 200).Body
+    Assert (@($vinculados.itens | Where-Object { $_.id -eq $me.id }).Count -eq 1) 'Pesquisa de acompanhamento inclui paciente vinculado'
     $recuperado = (Request 'GET' "/api/planos/$($criado.id)" $pac $null 200).Body
     Assert ($recuperado.id -eq $criado.id -and $recuperado.pacienteId -eq $me.id -and @($recuperado.refeicoes[0].itens).Count -eq 2) 'Paciente recuperou plano persistido com dois itens'
     Assert ([decimal]$recuperado.energiaKcal -eq [decimal]$criado.energiaKcal) 'Total recuperado confere com a criacao'

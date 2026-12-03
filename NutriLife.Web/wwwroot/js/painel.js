@@ -49,10 +49,11 @@ function patientPicker(onlyLinked=false){
             if(serial!==seq||gen!==state.generation)return;
             const value=chosen.value,label=chosen.selectedOptions[0]?.textContent;
             chosen.replaceChildren(el('option',{value:''},'Selecione um paciente'));
-            if(value&&!result.itens.some(x=>String(x.id)===value))chosen.append(el('option',{value},label));
+            if(value&&!result.itens.some(x=>String(x.id)===value))chosen.append(el('option',{value},label.replace(/ \(selecionado fora da busca\)$/,'')+' (selecionado fora da busca)'));
             for(const x of result.itens)chosen.append(el('option',{value:x.id},`${x.nome} (#${x.id})`));
             chosen.value=value;
             status.textContent=result.itens.length?`Página ${page} · ${result.itens.length} paciente(s) nesta página.`:'Nenhum paciente encontrado para esta busca.';
+            if(value&&!result.itens.some(x=>String(x.id)===value))status.textContent+=' A seleção anterior foi mantida; confira antes de salvar.';
             prev.disabled=page<=1;next.disabled=!result.temMais;
         }catch(e){if(serial===seq&&gen===state.generation){status.textContent=e.message;prev.disabled=page<=1;}}
     }
