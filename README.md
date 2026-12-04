@@ -92,7 +92,7 @@ Para o ensaio com proteína total numérica, use dois alimentos com proteína co
 
 | Integrante / perfil Git | Contribuições efetivas | Commits ou PRs |
 |---|---|---|
-| JalesJunior (nome completo a confirmar) / [jalestheprogramer](https://github.com/jalestheprogramer) | Backend, banco, integração da API, testes e revisão, conforme participação efetiva | `cc347d8`, `a72f39c`, `fec3f81`, `0aa4a57`, `8bc396a`, `c93bdc4`, `e9bc3db`, `bbdc3bc` |
+| Jales Lima da Silveira Junior / [jalestheprogramer](https://github.com/jalestheprogramer) | Backend, banco, integração da API, testes e revisão, conforme participação efetiva | `cc347d8`, `a72f39c`, `fec3f81`, `0aa4a57`, `8bc396a`, `c93bdc4`, `e9bc3db`, `bbdc3bc` |
 | Luiz Eduardo Woicik / [luizeduardowoicik](https://github.com/luizeduardowoicik) | Interface inicial, integração do painel e testes, conforme participação efetiva | `2e3f2ad`, `ee924cd`, PR #7 |
 
 O desenvolvimento utilizou assistência de IA na elaboração de código, testes e documentação; os integrantes devem confirmar suas contribuições reais e explicar as alterações que revisaram, adaptaram e validaram. Os hashes foram observados no histórico local e devem ser conferidos na versão final. Antes da entrega, completar escopo, diagramas, apresentação, acesso do professor e hash final (`git rev-parse HEAD`). Validar CI e fluxo completo pela interface em desktop e celular. Não declarar esses itens concluídos antes da verificação.

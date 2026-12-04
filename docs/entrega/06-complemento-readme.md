@@ -9,10 +9,11 @@
 - [Validação final](docs/entrega/04-validacao-final.md) e [consulta SQL](docs/entrega/05-consulta-aceite.sql).
 - [Diagrama de casos de uso](docs/entrega/07-casos-de-uso.svg).
 
-## Autoria (substituir a tabela anterior pelos dados reais)
-| Nome completo e perfil GitHub | Participação efetiva | Commits / PRs |
+## Autoria
+
+| Nome completo e perfil GitHub | Participação | Commits / PRs |
 |---|---|---|
-| Preencher — jalestheprogramer | Revisão, integração, banco, API, testes e correções efetivamente realizados; ajustar conforme participação | Verificar commits cc347d8, a72f39c, fec3f81, 0aa4a57, 8bc396a, c93bdc4, e9bc3db, bbdc3bc |
-| Preencher — perfil do colega | Interface, integração, revisão e testes efetivamente realizados; ajustar conforme participação | Verificar commits 2e3f2ad e ee924cd e PR #7 |
+| Jales Lima da Silveira Junior ([jalestheprogramer](https://github.com/jalestheprogramer)) | Backend, banco de dados, API, testes e integração | `cc347d8`, `a72f39c`, `fec3f81`, `0aa4a57`, `8bc396a`, `c93bdc4`, `e9bc3db`, `bbdc3bc` |
+| Luiz Eduardo Woicik ([luizeduardowoicik](https://github.com/luizeduardowoicik)) | Front-end e integração | `2e3f2ad`, `ee924cd`, PR #7 |
 
 Os hashes acima foram observados nos logs da conversa, não verificados diretamente no repositório privado. Confiram `git shortlog -sn origin/main` e `git show -s --format=fuller <hash>` antes de entregar. Registrem assistência de IA e participação real conforme orientação da disciplina. Não atribuam autoria de código não realizado.

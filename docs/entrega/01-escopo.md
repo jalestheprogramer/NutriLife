@@ -2,7 +2,7 @@
 
 **UNITINS — Tópicos em Programação III (2026.2)**  
 Cenário 06 — Planejamento nutricional.  
-Integrantes: JalesJunior (nome completo a confirmar), GitHub `jalestheprogramer`; Luiz Eduardo Woicik, GitHub `luizeduardowoicik` (confirmar identificação e autoria). Entrega: 4/12/2026.
+Integrantes: Jales Lima da Silveira Junior, GitHub `jalestheprogramer`; Luiz Eduardo Woicik, GitHub `luizeduardowoicik`. Entrega: 4/12/2026.
 
 ## Objetivo
 Permitir que um nutricionista monte planos alimentares para pacientes fictícios, calcule valores nutricionais a partir de porções e acompanhe avaliações, metas e evolução corporal. Um paciente recupera seus próprios planos e registros. Administrador consulta os dados fictícios e gerencia catálogo. O público consulta o catálogo. A API REST oferece operações de negócio independentes da interface.
