@@ -29,7 +29,8 @@ POST/PUT: `{"nome":"Alimento fictício","energiaKcalPor100g":120,"proteinaGPor10
 
 ## Planos
 
-- GET `/api/pacientes`: nutricionista/admin; array `{id,nome}`.
+- GET `/api/pacientes`: nutricionista/admin; array `{id,nome}` (compatibilidade).
+- GET `/api/pacientes/pesquisa?termo=nome&pagina=1&tamanho=25&somenteComPlano=false`: nutricionista/admin; retorna `{pagina,tamanho,temMais,itens:[{id,nome}]}`. Nome parcial ou ID, páginas de até 50. Para acompanhamento, `somenteComPlano=true` limita o nutricionista aos pacientes com planos próprios. A autorização das operações continua independente da pesquisa.
 - POST `/api/planos`: nutricionista, 201. Corpo exemplo (IDs ilustrativos, obter da API):
 
 ```json

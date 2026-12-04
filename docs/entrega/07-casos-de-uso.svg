@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+<rect width="1200" height="820" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#17382c">
+<text x="44" y="44" font-size="28" font-weight="bold">NutriLife | Diagrama de casos de uso</text>
+<text x="44" y="72" font-size="15" fill="#526b60">Atores e operações efetivamente previstas no sistema acadêmico</text>
+<rect x="250" y="98" width="700" height="675" rx="10" fill="#f7faf7" stroke="#235842" stroke-width="2"/>
+<text x="274" y="130" font-size="17" font-weight="bold">Sistema NutriLife</text>
+<path d="M142 166 L470 170" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M142 458 L470 170" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M142 458 L470 240" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M142 458 L330 325" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M142 458 L620 325" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M142 458 L330 410" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M142 458 L330 495" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M142 458 L470 580" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M142 458 L470 655" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M142 458 L440 730" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 590 L730 170" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 590 L730 240" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 590 L730 580" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 590 L730 655" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 220 L730 170" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 220 L730 240" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 220 L590 325" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 220 L880 325" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 220 L590 410" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 220 L730 580" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 220 L730 655" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M1053 375 L880 325" stroke="#85988d" stroke-width="1.35" fill="none"/>
+<path d="M590 495 H620" stroke="#235842" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#235842"/></marker></defs>
+<text x="605" y="480" font-size="12" text-anchor="middle">«include»</text>
+<ellipse cx="600" cy="170" rx="130" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="600" y="175" text-anchor="middle" font-size="14">Consultar catálogo público</text>
+<ellipse cx="600" cy="240" rx="130" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="600" y="245" text-anchor="middle" font-size="14">Autenticar</text>
+<ellipse cx="460" cy="325" rx="130" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="460" y="330" text-anchor="middle" font-size="14">Gerenciar alimentos</text>
+<ellipse cx="750" cy="325" rx="130" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="750" y="330" text-anchor="middle" font-size="14">Consultar / importar produto</text>
+<ellipse cx="460" cy="410" rx="130" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="460" y="415" text-anchor="middle" font-size="14">Consultar pacientes</text>
+<ellipse cx="460" cy="495" rx="130" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="460" y="500" text-anchor="middle" font-size="14">Criar plano alimentar</text>
+<ellipse cx="750" cy="495" rx="130" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="750" y="500" text-anchor="middle" font-size="14">Calcular nutrientes</text>
+<ellipse cx="600" cy="580" rx="130" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="600" y="585" text-anchor="middle" font-size="14">Consultar planos permitidos</text>
+<ellipse cx="600" cy="655" rx="130" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="600" y="660" text-anchor="middle" font-size="14">Consultar acompanhamento</text>
+<ellipse cx="600" cy="730" rx="166" ry="27" fill="#fff" stroke="#235842" stroke-width="1.6"/><text x="600" y="735" text-anchor="middle" font-size="14">Registrar avaliação, medição e meta</text>
+<circle cx="115" cy="134" r="12" fill="white" stroke="#17382c" stroke-width="2"/><path d="M115 146 V178 M92 159 H138 M115 178 L95 203 M115 178 L135 203" stroke="#17382c" stroke-width="2" fill="none"/><text x="115" y="224" font-size="16" font-weight="bold" text-anchor="middle">Visitante</text>
+<circle cx="115" cy="426" r="12" fill="white" stroke="#17382c" stroke-width="2"/><path d="M115 438 V470 M92 451 H138 M115 470 L95 495 M115 470 L135 495" stroke="#17382c" stroke-width="2" fill="none"/><text x="115" y="516" font-size="16" font-weight="bold" text-anchor="middle">Nutricionista</text>
+<circle cx="1080" cy="558" r="12" fill="white" stroke="#17382c" stroke-width="2"/><path d="M1080 570 V602 M1057 583 H1103 M1080 602 L1060 627 M1080 602 L1100 627" stroke="#17382c" stroke-width="2" fill="none"/><text x="1080" y="648" font-size="16" font-weight="bold" text-anchor="middle">Paciente</text>
+<circle cx="1080" cy="188" r="12" fill="white" stroke="#17382c" stroke-width="2"/><path d="M1080 200 V232 M1057 213 H1103 M1080 232 L1060 257 M1080 232 L1100 257" stroke="#17382c" stroke-width="2" fill="none"/><text x="1080" y="278" font-size="16" font-weight="bold" text-anchor="middle">Administrador</text>
+<rect x="977" y="352" width="206" height="46" rx="5" fill="#fff" stroke="#235842"/><text x="1080" y="371" font-size="12" text-anchor="middle">«sistema externo»</text><text x="1080" y="388" font-size="15" text-anchor="middle">Open Food Facts</text>
+</g></svg>
