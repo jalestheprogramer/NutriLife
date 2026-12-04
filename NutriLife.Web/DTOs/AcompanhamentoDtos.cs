@@ -4,6 +4,7 @@ namespace NutriLife.Web.DTOs;
 
 public sealed class AvaliacaoRequest
 {
+    [Range(1, int.MaxValue)] public int? NutricionistaId { get; set; }
     [Required, StringLength(1000)] public string Observacoes { get; set; } = "";
 }
 public sealed class MedicaoRequest

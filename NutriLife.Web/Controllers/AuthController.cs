@@ -23,6 +23,9 @@ public sealed class AuthController(UserManager<ApplicationUser> users,
         if (user is null || !(await signIn.CheckPasswordSignInAsync(user, request.Senha, lockoutOnFailure: true)).Succeeded)
             return Unauthorized(new { mensagem = "Credenciais inválidas ou conta temporariamente bloqueada." });
 
+        if (!user.Ativo)
+            return StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Conta pendente de ativação. Aguarde a confirmação do pagamento pelo administrador." });
+
         var principal = await signIn.CreateUserPrincipalAsync(user);
         await HttpContext.SignInAsync(IdentityConstants.BearerScheme, principal);
         return new EmptyResult();

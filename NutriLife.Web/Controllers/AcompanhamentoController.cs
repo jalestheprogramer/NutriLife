@@ -41,14 +41,17 @@ public sealed class AcompanhamentoController(AppDbContext db, UserManager<Applic
     }
 
     [HttpPost("avaliacoes")]
-    [Authorize(Roles = Perfis.Nutricionista)]
+    [Authorize(Roles = Perfis.Nutricionista + "," + Perfis.Administrador)]
     public async Task<IActionResult> RegistrarAvaliacao(int pacienteId, AvaliacaoRequest request, CancellationToken ct)
     {
         var user = await users.GetUserAsync(User);
         if (user is null) return Unauthorized();
         if (!await PodeAcessarAsync(pacienteId, user, ct)) return NotFound();
         if (string.IsNullOrWhiteSpace(request.Observacoes)) return BadRequest(new { mensagem = "Informe as observações da avaliação." });
-        var consulta = new Consulta { PacienteId = pacienteId, NutricionistaId = user.PessoaId, DataUtc = DateTime.UtcNow };
+        var nutriId = User.IsInRole(Perfis.Administrador) ? request.NutricionistaId : user.PessoaId;
+        if (nutriId is null || !await db.Nutricionistas.AnyAsync(n => n.Id == nutriId, ct))
+            return BadRequest(new { mensagem = "Selecione um nutricionista válido." });
+        var consulta = new Consulta { PacienteId = pacienteId, NutricionistaId = nutriId.Value, DataUtc = DateTime.UtcNow };
         var avaliacao = new AvaliacaoNutricional { Consulta = consulta, Observacoes = request.Observacoes.Trim() };
         db.Avaliacoes.Add(avaliacao);
         await db.SaveChangesAsync(ct);
@@ -56,7 +59,7 @@ public sealed class AcompanhamentoController(AppDbContext db, UserManager<Applic
     }
 
     [HttpPost("medicoes")]
-    [Authorize(Roles = Perfis.Nutricionista)]
+    [Authorize(Roles = Perfis.Nutricionista + "," + Perfis.Administrador)]
     public async Task<IActionResult> RegistrarMedicao(int pacienteId, MedicaoRequest request, CancellationToken ct)
     {
         var user = await users.GetUserAsync(User);
@@ -72,7 +75,7 @@ public sealed class AcompanhamentoController(AppDbContext db, UserManager<Applic
     }
 
     [HttpPost("metas")]
-    [Authorize(Roles = Perfis.Nutricionista)]
+    [Authorize(Roles = Perfis.Nutricionista + "," + Perfis.Administrador)]
     public async Task<IActionResult> RegistrarMeta(int pacienteId, MetaRequest request, CancellationToken ct)
     {
         var user = await users.GetUserAsync(User);
@@ -89,5 +92,59 @@ public sealed class AcompanhamentoController(AppDbContext db, UserManager<Applic
         var resposta = new { meta.Id, meta.NutrienteId, Nutriente = nutriente.Nome, Unidade = nutriente.Unidade, meta.ValorDiario };
         if (nova) return CreatedAtAction(nameof(Obter), new { pacienteId }, resposta);
         return Ok(resposta);
+    }
+    // Administração dos registros já existentes; não altera o profissional autor.
+    [HttpPut("avaliacoes/{id:int}")]
+    [Authorize(Roles = Perfis.Administrador)]
+    public async Task<IActionResult> EditarAvaliacao(int pacienteId, int id, AvaliacaoRequest dto, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(dto.Observacoes)) return BadRequest();
+        var a = await db.Avaliacoes.SingleOrDefaultAsync(x => x.Id == id && x.Consulta.PacienteId == pacienteId, ct);
+        if (a is null) return NotFound();
+        a.Observacoes = dto.Observacoes.Trim(); await db.SaveChangesAsync(ct); return NoContent();
+    }
+    [HttpDelete("avaliacoes/{id:int}")]
+    [Authorize(Roles = Perfis.Administrador)]
+    public async Task<IActionResult> ExcluirAvaliacao(int pacienteId, int id, CancellationToken ct)
+    {
+        var a = await db.Avaliacoes.Include(x => x.Consulta).SingleOrDefaultAsync(x => x.Id == id && x.Consulta.PacienteId == pacienteId, ct);
+        if (a is null) return NotFound();
+        // Preserve a consulta histórica; somente a avaliação foi selecionada.
+        db.Avaliacoes.Remove(a); await db.SaveChangesAsync(ct); return NoContent();
+    }
+    [HttpPut("medicoes/{id:int}")]
+    [Authorize(Roles = Perfis.Administrador)]
+    public async Task<IActionResult> EditarMedicao(int pacienteId, int id, MedicaoRequest dto, CancellationToken ct)
+    {
+        if (dto.Data is null || dto.Data == DateOnly.MinValue || dto.Data > DateOnly.FromDateTime(DateTime.UtcNow) || decimal.Round(dto.PesoKg, 4) != dto.PesoKg || decimal.Round(dto.AlturaCm, 4) != dto.AlturaCm) return BadRequest();
+        var m = await db.Medicoes.SingleOrDefaultAsync(x => x.Id == id && x.PacienteId == pacienteId, ct);
+        if (m is null) return NotFound();
+        m.Data = dto.Data.Value; m.PesoKg = dto.PesoKg; m.AlturaCm = dto.AlturaCm; await db.SaveChangesAsync(ct); return NoContent();
+    }
+    [HttpDelete("medicoes/{id:int}")]
+    [Authorize(Roles = Perfis.Administrador)]
+    public async Task<IActionResult> ExcluirMedicao(int pacienteId, int id, CancellationToken ct)
+    {
+        var m = await db.Medicoes.SingleOrDefaultAsync(x => x.Id == id && x.PacienteId == pacienteId, ct);
+        if (m is null) return NotFound();
+        db.Medicoes.Remove(m); await db.SaveChangesAsync(ct); return NoContent();
+    }
+    [HttpPut("metas/{id:int}")]
+    [Authorize(Roles = Perfis.Administrador)]
+    public async Task<IActionResult> EditarMeta(int pacienteId, int id, MetaRequest dto, CancellationToken ct)
+    {
+        if (decimal.Round(dto.ValorDiario, 4) != dto.ValorDiario) return BadRequest();
+        var m = await db.Metas.SingleOrDefaultAsync(x => x.Id == id && x.PacienteId == pacienteId, ct);
+        if (m is null) return NotFound();
+        if (m.NutrienteId != dto.NutrienteId) return BadRequest(new { mensagem = "Não altere o nutriente da meta existente." });
+        m.ValorDiario = dto.ValorDiario; await db.SaveChangesAsync(ct); return NoContent();
+    }
+    [HttpDelete("metas/{id:int}")]
+    [Authorize(Roles = Perfis.Administrador)]
+    public async Task<IActionResult> ExcluirMeta(int pacienteId, int id, CancellationToken ct)
+    {
+        var m = await db.Metas.SingleOrDefaultAsync(x => x.Id == id && x.PacienteId == pacienteId, ct);
+        if (m is null) return NotFound();
+        db.Metas.Remove(m); await db.SaveChangesAsync(ct); return NoContent();
     }
 }
