@@ -17,41 +17,86 @@ namespace NutriLife.Web.Controllers;
 [Authorize(Roles = Perfis.Nutricionista + "," + Perfis.Paciente + "," + Perfis.Administrador)]
 public sealed class PlanosController(AppDbContext db, UserManager<ApplicationUser> users) : ControllerBase
 {
-    // A identidade do nutricionista vem do token, nunca do corpo da requisição.
     [HttpPost]
-    [Authorize(Roles = Perfis.Nutricionista)]
-    public async Task<IActionResult> Criar(PlanoRequest request, CancellationToken ct)
+    [Authorize(Roles = Perfis.Nutricionista + "," + Perfis.Administrador)]
+    public Task<IActionResult> Criar(PlanoRequest request, CancellationToken ct) => Salvar(null, request, ct);
+
+    [HttpPut("{id:int}")]
+    [Authorize(Roles = Perfis.Nutricionista + "," + Perfis.Administrador)]
+    public Task<IActionResult> Editar(int id, PlanoRequest request, CancellationToken ct) => Salvar(id, request, ct);
+
+    private async Task<IActionResult> Salvar(int? id, PlanoRequest request, CancellationToken ct)
     {
         var user = await users.GetUserAsync(User);
         if (user is null) return Unauthorized();
-        var nutri = await db.Nutricionistas.SingleOrDefaultAsync(p => p.Id == user.PessoaId, ct);
-        if (nutri is null) return Forbid();
+        var admin = User.IsInRole(Perfis.Administrador);
+        PlanoAlimentar? plano = null;
+        if (id.HasValue)
+        {
+            plano = await db.Planos.Include(p => p.Refeicoes).ThenInclude(r => r.Itens)
+                .SingleOrDefaultAsync(p => p.Id == id.Value && (admin || p.NutricionistaId == user.PessoaId), ct);
+            if (plano is null) return NotFound();
+        }
+        var nutriId = admin ? request.NutricionistaId ?? plano?.NutricionistaId : user.PessoaId;
+        var nutri = await db.Nutricionistas.SingleOrDefaultAsync(p => p.Id == nutriId, ct);
+        if (nutri is null) return BadRequest(new { mensagem = "Selecione um nutricionista válido." });
         var paciente = await db.Pacientes.SingleOrDefaultAsync(p => p.Id == request.PacienteId, ct);
         if (paciente is null) return NotFound(new { mensagem = "Paciente inexistente." });
+        if ((!admin || !id.HasValue || plano?.PacienteId != paciente.Id) && !await db.Users.AnyAsync(u => u.PessoaId == paciente.Id && u.Ativo, ct))
+            return Conflict(new { mensagem = "O paciente precisa ter uma conta ativa para receber este plano." });
         if (string.IsNullOrWhiteSpace(request.Titulo) || request.Inicio is null || request.Inicio == DateOnly.MinValue ||
             request.Refeicoes is null || request.Refeicoes.Count == 0 ||
             request.Refeicoes.Any(r => r is null || string.IsNullOrWhiteSpace(r.Nome) || r.Itens is null || r.Itens.Count == 0 ||
                 r.Itens.Any(i => i is null || !CalculoNutricional.PorcaoValida(i.Gramas))))
             return BadRequest(new { mensagem = "Informe título, data, refeições e porções válidas (0,01 a 10000 g; até 4 casas decimais)." });
-
         var ids = request.Refeicoes.SelectMany(r => r.Itens).Select(i => i.AlimentoId).Distinct().ToArray();
         var alimentos = await db.Alimentos.Include(a => a.Nutrientes).Where(a => ids.Contains(a.Id)).ToDictionaryAsync(a => a.Id, ct);
         if (alimentos.Count != ids.Length) return BadRequest(new { mensagem = "Um ou mais alimentos não existem." });
-
-        var plano = new PlanoAlimentar { Titulo = request.Titulo.Trim(), Inicio = request.Inicio.Value,
-            PacienteId = paciente.Id, Paciente = paciente, NutricionistaId = nutri.Id, Nutricionista = nutri };
-        foreach (var entrada in request.Refeicoes)
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        try
         {
-            var refeicao = new Refeicao { Nome = entrada.Nome.Trim(), PlanoAlimentar = plano };
-            foreach (var item in entrada.Itens)
-                refeicao.Itens.Add(new ItemRefeicao { AlimentoId = item.AlimentoId, Alimento = alimentos[item.AlimentoId], Gramas = item.Gramas, Refeicao = refeicao });
-            plano.Refeicoes.Add(refeicao);
+            if (plano is null) { plano = new PlanoAlimentar(); db.Planos.Add(plano); }
+            else
+            {
+                db.ItensRefeicao.RemoveRange(plano.Refeicoes.SelectMany(r => r.Itens).ToArray());
+                db.Refeicoes.RemoveRange(plano.Refeicoes.ToArray());
+                await db.SaveChangesAsync(ct);
+                plano.Refeicoes.Clear();
+            }
+            plano.Titulo = request.Titulo.Trim(); plano.Inicio = request.Inicio.Value;
+            plano.PacienteId = paciente.Id; plano.Paciente = paciente;
+            plano.NutricionistaId = nutri.Id; plano.Nutricionista = nutri;
+            foreach (var entrada in request.Refeicoes)
+            {
+                var refeicao = new Refeicao { Nome = entrada.Nome.Trim(), PlanoAlimentar = plano };
+                foreach (var item in entrada.Itens)
+                    refeicao.Itens.Add(new ItemRefeicao { AlimentoId = item.AlimentoId, Alimento = alimentos[item.AlimentoId], Gramas = item.Gramas, Refeicao = refeicao });
+                plano.Refeicoes.Add(refeicao);
+            }
+            await db.SaveChangesAsync(ct);
+            await tx.CommitAsync(ct);
         }
-        db.Planos.Add(plano);
-        try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateException e) when (e.InnerException is SqlException sql && sql.Number is 547 or 2601 or 2627)
-        { return Conflict(new { mensagem = "Dados alterados durante o cadastro. Atualize os dados e tente novamente." }); }
-        return CreatedAtAction(nameof(Obter), new { id = plano.Id }, Mapear(plano));
+        { return Conflict(new { mensagem = "Dados alterados durante a operação. Atualize e tente novamente." }); }
+        return id.HasValue ? Ok(Mapear(plano)) : CreatedAtAction(nameof(Obter), new { id = plano.Id }, Mapear(plano));
+    }
+
+    [HttpDelete("{id:int}")]
+    [Authorize(Roles = Perfis.Nutricionista + "," + Perfis.Administrador)]
+    public async Task<IActionResult> Excluir(int id, CancellationToken ct)
+    {
+        var user = await users.GetUserAsync(User);
+        if (user is null) return Unauthorized();
+        var admin = User.IsInRole(Perfis.Administrador);
+        var plano = await db.Planos.Include(p => p.Refeicoes).ThenInclude(r => r.Itens)
+            .SingleOrDefaultAsync(p => p.Id == id && (admin || p.NutricionistaId == user.PessoaId), ct);
+        if (plano is null) return NotFound();
+        db.ItensRefeicao.RemoveRange(plano.Refeicoes.SelectMany(r => r.Itens).ToArray());
+        db.Refeicoes.RemoveRange(plano.Refeicoes.ToArray());
+        db.Planos.Remove(plano);
+        try { await db.SaveChangesAsync(ct); }
+        catch (DbUpdateException) { return Conflict(new { mensagem = "Não foi possível excluir o plano." }); }
+        return NoContent();
     }
 
     [HttpGet]

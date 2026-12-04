@@ -16,6 +16,7 @@ public sealed class PacientesController(AppDbContext db, UserManager<Application
     // Catálogo de pacientes fictícios da clínica acadêmica.
     [HttpGet]
     public async Task<IActionResult> Listar(CancellationToken ct) => Ok(await db.Pacientes.AsNoTracking()
+        .Where(p => User.IsInRole(Perfis.Administrador) || db.Users.Any(u => u.PessoaId == p.Id && u.Ativo))
         .OrderBy(p => p.Nome).Select(p => new { p.Id, p.Nome }).ToListAsync(ct));
     // Busca paginada no SQL Server; a rota de listagem anterior permanece compatível.
     [HttpGet("pesquisa")]
@@ -27,6 +28,8 @@ public sealed class PacientesController(AppDbContext db, UserManager<Application
         if (pagina is < 1 or > 10000 || tamanho is < 1 or > 50 || termo?.Length > 120)
             return BadRequest(new { mensagem = "Página, tamanho ou termo inválido." });
         var consulta = db.Pacientes.AsNoTracking();
+        if (!User.IsInRole(Perfis.Administrador))
+            consulta = consulta.Where(p => db.Users.Any(u => u.PessoaId == p.Id && u.Ativo));
         if (somenteComPlano && !User.IsInRole(Perfis.Administrador))
         {
             var user = await users.GetUserAsync(User);

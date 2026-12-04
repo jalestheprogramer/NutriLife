@@ -20,9 +20,13 @@ public static class IdentitySeed
             if (!await roles.RoleExistsAsync(perfil))
                 Verificar(await roles.CreateAsync(new IdentityRole(perfil)));
 
+        // O seed não recria contas excluídas ou com e-mail alterado.
+        if (!await db.Pessoas.AnyAsync())
+        {
         await CriarAsync(new Administrador { Nome = "Admin Demonstração", Email = "admin@nutrilife.test", Setor = "Gestão" }, Perfis.Administrador);
         await CriarAsync(new Nutricionista { Nome = "Nutricionista Demonstração", Email = "nutri@nutrilife.test", RegistroProfissional = "CRN-FICTICIO-001" }, Perfis.Nutricionista);
         await CriarAsync(new Paciente { Nome = "Paciente Demonstração", Email = "paciente@nutrilife.test", Nascimento = new DateOnly(2000, 1, 1) }, Perfis.Paciente);
+        }
         await transaction.CommitAsync();
 
         async Task CriarAsync(Pessoa modelo, string perfil)

@@ -4,6 +4,7 @@ namespace NutriLife.Web.DTOs;
 
 public sealed class PlanoRequest
 {
+    [Range(1, int.MaxValue)] public int? NutricionistaId { get; set; }
     [Range(1, int.MaxValue)] public int PacienteId { get; set; }
     [Required, StringLength(120)] public string Titulo { get; set; } = "";
     [Required] public DateOnly? Inicio { get; set; }
